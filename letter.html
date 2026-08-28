@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="az">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Naməlum Məktub — Akademiyalar Sistemi</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    min-height: 100vh;
+
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(255,255,255,0.08),
+            transparent 35%
+        ),
+        #080807;
+
+    color: #eee7da;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   ATMOSPHERE
+========================= */
+
+.atmosphere {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: -5;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 20% 80%,
+            rgba(120,90,50,0.08),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 80% 40%,
+            rgba(180,150,100,0.06),
+            transparent 30%
+        );
+
+}
+
+
+/* =========================
+   INTRO
+========================= */
+
+.intro {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px;
+
+    transition:
+        opacity 1s,
+        transform 1s;
+
+}
+
+.intro.hide {
+
+    opacity: 0;
+
+    transform:
+        translateY(-30px);
+
+    pointer-events: none;
+
+}
+
+.intro-symbol {
+
+    font-size: 75px;
+
+    margin-bottom: 30px;
+
+    filter:
+        drop-shadow(
+            0 0 20px
+            rgba(255,220,170,0.25)
+        );
+
+    animation:
+        float 4s ease-in-out infinite;
+
+}
+
+@keyframes float {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+}
+
+.intro-small {
+
+    font-family: Arial, sans-serif;
+
+    font-size: 10px;
+
+    letter-spacing: 6px;
+
+    color: #80786c;
+
+    margin-bottom: 20px;
+
+}
+
+.intro h1 {
+
+    font-size:
+        clamp(38px, 10vw, 75px);
+
+    letter-spacing: 4px;
+
+    font-weight: normal;
+
+    margin-bottom: 15px;
+
+}
+
+.intro p {
+
+    color: #817b72;
+
+    font-size: 15px;
+
+    font-style: italic;
+
+}
+
+
+/* =========================
+   ENVELOPE
+========================= */
+
+.envelope-button {
+
+    margin-top: 45px;
+
+    cursor: pointer;
+
+    border: none;
+
+    background: transparent;
+
+    color: #d8c6a9;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    padding: 15px 28px;
+
+    border:
+        1px solid
+        rgba(220,190,140,0.3);
+
+    border-radius: 100px;
+
+    transition: 0.35s;
+
+}
+
+.envelope-button:hover {
+
+    background:
+        rgba(220,190,140,0.08);
+
+    border-color:
+        rgba(220,190,140,0.7);
+
+    box-shadow:
+        0 0 30px
+        rgba(200,160,100,0.1);
+
+    transform:
+        translateY(-3px);
+
+}
+
+
+/* =========================
+   LETTER
+========================= */
+
+.letter-area {
+
+    display: none;
+
+    min-height: 100vh;
+
+    padding:
+        90px 20px;
+
+    opacity: 0;
+
+}
+
+.letter-area.show {
+
+    display: block;
+
+    animation:
+        appear 1.5s ease forwards;
+
+}
+
+@keyframes appear {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(30px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+
+/* =========================
+   PAPER
+========================= */
+
+.paper {
+
+    width: 100%;
+
+    max-width: 780px;
+
+    margin: auto;
+
+    padding:
+        65px clamp(25px, 7vw, 70px);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(245,237,218,0.98),
+            rgba(224,211,185,0.98)
+        );
+
+    color: #302a22;
+
+    border-radius: 3px;
+
+    box-shadow:
+        0 30px 100px
+        rgba(0,0,0,0.65),
+
+        0 0 60px
+        rgba(210,170,100,0.05);
+
+    position: relative;
+
+}
+
+
+/* paper edges */
+
+.paper::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 12px;
+
+    border:
+        1px solid
+        rgba(80,60,35,0.15);
+
+    pointer-events: none;
+
+}
+
+
+/* =========================
+   LETTER HEADER
+========================= */
+
+.letter-top {
+
+    text-align: center;
+
+    padding-bottom: 35px;
+
+    border-bottom:
+        1px solid
+        rgba(60,45,25,0.2);
+
+}
+
+.letter-symbol {
+
+    font-size: 35px;
+
+    margin-bottom: 15px;
+
+}
+
+.letter-top small {
+
+    font-family: Arial, sans-serif;
+
+    font-size: 9px;
+
+    letter-spacing: 4px;
+
+    color: #756956;
+
+}
+
+.letter-top h2 {
+
+    font-size: 34px;
+
+    font-weight: normal;
+
+    letter-spacing: 2px;
+
+    margin-top: 12px;
+
+}
+
+
+/* =========================
+   LETTER TEXT
+========================= */
+
+.letter-content {
+
+    padding-top: 40px;
+
+}
+
+.letter-content p {
+
+    font-size: 17px;
+
+    line-height: 2;
+
+    margin-bottom: 25px;
+
+}
+
+.drop {
+
+    font-size: 46px;
+
+    float: left;
+
+    line-height: 0.8;
+
+    padding-right: 7px;
+
+}
+
+
+/* =========================
+   ELEMENTS
+========================= */
+
+.elements {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 10px;
+
+    margin:
+        35px 0 45px;
+
+}
+
+.element {
+
+    padding:
+        20px 10px;
+
+    text-align: center;
+
+    border:
+        1px solid
+        rgba(70,55,35,0.15);
+
+    background:
+        rgba(255,255,255,0.18);
+
+    border-radius: 8px;
+
+    transition: 0.3s;
+
+}
+
+.element:hover {
+
+    transform:
+        translateY(-5px);
+
+    background:
+        rgba(255,255,255,0.35);
+
+}
+
+.element span {
+
+    display: block;
+
+    font-size: 30px;
+
+    margin-bottom: 8px;
+
+}
+
+.element strong {
+
+    font-size: 12px;
+
+}
+
+
+/* =========================
+   INFO BLOCK
+========================= */
+
+.info {
+
+    margin:
+        35px 0;
+
+    padding:
+        25px;
+
+    border-left:
+        3px solid
+        #9a7950;
+
+    background:
+        rgba(90,65,35,0.07);
+
+}
+
+.info h3 {
+
+    font-size: 20px;
+
+    font-weight: normal;
+
+    margin-bottom: 10px;
+
+}
+
+.info p {
+
+    font-size: 15px;
+
+    margin: 0;
+
+    line-height: 1.8;
+
+}
+
+
+/* =========================
+   RULES
+========================= */
+
+.rules {
+
+    margin-top: 35px;
+
+}
+
+.rule {
+
+    display: flex;
+
+    gap: 18px;
+
+    padding:
+        18px 0;
+
+    border-bottom:
+        1px solid
+        rgba(60,45,25,0.13);
+
+}
+
+.rule-number {
+
+    min-width: 32px;
+
+    height: 32px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border:
+        1px solid
+        rgba(80,60,35,0.3);
+
+    border-radius: 50%;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 11px;
+
+}
+
+.rule-text {
+
+    font-size: 15px;
+
+    line-height: 1.7;
+
+}
+
+
+/* =========================
+   FINAL
+========================= */
+
+.final {
+
+    text-align: center;
+
+    margin-top: 65px;
+
+    padding-top: 40px;
+
+    border-top:
+        1px solid
+        rgba(60,45,25,0.2);
+
+}
+
+.final h2 {
+
+    font-size: 31px;
+
+    font-weight: normal;
+
+    margin-bottom: 15px;
+
+}
+
+.final p {
+
+    font-style: italic;
+
+    color: #6f6557;
+
+    font-size: 15px;
+
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.choose {
+
+    display: inline-block;
+
+    margin-top: 30px;
+
+    padding:
+        14px 28px;
+
+    border-radius: 100px;
+
+    background: #302a22;
+
+    color: #eee4d2;
+
+    text-decoration: none;
+
+    font-family: Arial, sans-serif;
+
+    font-size: 10px;
+
+    letter-spacing: 2px;
+
+    transition: 0.3s;
+
+}
+
+.choose:hover {
+
+    background: #4b4032;
+
+    transform:
+        translateY(-3px);
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .elements {
+
+        grid-template-columns:
+            repeat(2, 1fr);
+
+    }
+
+    .paper {
+
+        padding:
+            50px 25px;
+
+    }
+
+    .letter-content p {
+
+        font-size: 16px;
+
+    }
+
+    .letter-top h2 {
+
+        font-size: 27px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="atmosphere"></div>
+
+
+
+<!-- =========================
+     FIRST SCREEN
+========================= -->
+
+<section
+    class="intro"
+    id="intro"
+>
+
+    <div class="intro-symbol">
+        ✉️
+    </div>
+
+    <div class="intro-small">
+        UNKNOWN DOCUMENT
+    </div>
+
+    <h1>
+        Naməlum Məktub
+    </h1>
+
+    <p>
+        “Oxumaq üçün aç.”
+    </p>
+
+    <button
+        class="envelope-button"
+        onclick="openLetter()"
+    >
+        MƏKTUBU AÇ
+    </button>
+
+</section>
+
+
+
+<!-- =========================
+     LETTER
+========================= -->
+
+<section
+    class="letter-area"
+    id="letter"
+>
+
+    <article class="paper">
+
+
+        <!-- HEADER -->
+
+        <div class="letter-top">
+
+            <div class="letter-symbol">
+                ✦
+            </div>
+
+            <small>
+                AKADEMİYALAR SİSTEMİ
+            </small>
+
+            <h2>
+                Akademiyalar haqqında
+            </h2>
+
+        </div>
+
+
+
+        <!-- CONTENT -->
+
+        <div class="letter-content">
+
+
+            <p>
+
+                <span class="drop">D</span>
+                ünyada bir-birindən fərqli
+                superpower akademiyaları mövcuddur.
+                Onların hər birinin öz sistemi,
+                gücləri və ritualları vardır.
+
+            </p>
+
+
+            <p>
+
+                Bu akademiyaların bir hissəsi
+                dörd əsas qrupla əlaqəlidir.
+
+            </p>
+
+
+
+            <!-- ELEMENTS -->
+
+            <div class="elements">
+
+                <div class="element">
+
+                    <span>🔥</span>
+
+                    <strong>
+                        Od
+                    </strong>
+
+                </div>
+
+
+                <div class="element">
+
+                    <span>🌊</span>
+
+                    <strong>
+                        Su
+                    </strong>
+
+                </div>
+
+
+                <div class="element">
+
+                    <span>🌪️</span>
+
+                    <strong>
+                        Hava
+                    </strong>
+
+                </div>
+
+
+                <div class="element">
+
+                    <span>🪨</span>
+
+                    <strong>
+                        Torpaq
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SYSTEM -->
+
+            <div class="info">
+
+                <h3>
+                    Akademiyalar Sistemi
+                </h3>
+
+                <p>
+
+                    Bir akademiya maksimum üç əsas
+                    qrupa aid ola bilər.
+                    Bu qruplar bir-biri ilə əlaqəli
+                    olmalıdır.
+
+                    “Əsas qrup” isə mütləq ən güclü
+                    qrup demək deyil.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- TIME -->
+
+            <div class="rules">
+
+                <div class="rule">
+
+                    <div class="rule-number">
+                        I
+                    </div>
+
+                    <div class="rule-text">
+
+                        Akademiyaların mövcudluğunu
+                        öyrəndikdən sonra sınaqlara
+                        girmək üçün <strong>5 il</strong>
+                        müddət mövcuddur.
+
+                    </div>
+
+                </div>
+
+
+                <div class="rule">
+
+                    <div class="rule-number">
+                        II
+                    </div>
+
+                    <div class="rule-text">
+
+                        Yaş məhdudiyyəti yoxdur.
+                        Lakin sistem əsasən daha gənc
+                        yaşlarda öyrənilir.
+
+                    </div>
+
+                </div>
+
+
+                <div class="rule">
+
+                    <div class="rule-number">
+                        III
+                    </div>
+
+                    <div class="rule-text">
+
+                        Akademiyalar yalnız güclərdən
+                        ibarət deyil. Hər akademiyanın
+                        öz anlayışları və ritualları vardır.
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SARIUS -->
+
+            <div class="info">
+
+                <h3>
+                    Sarius
+                </h3>
+
+                <p>
+
+                    Ritual sınaq deyil.
+                    Onun əsas məqsədi
+                    <strong>Sarius (SS)</strong>
+                    qazandırmaqdır.
+
+                    Bir ritual təxminən
+                    <strong>40–45 SS</strong>
+                    qazandıra bilər.
+
+                    Akademiyaya görə Sarius ayrılır;
+                    bir akademiyanın Sariusu digər
+                    akademiyada istifadə edilə bilməz.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- LEVEL -->
+
+            <div class="info">
+
+                <h3>
+                    Səviyyələr
+                </h3>
+
+                <p>
+
+                    <strong>120 SS = I Level.</strong>
+
+                    Sarius artdıqca səviyyə də artır.
+
+                    I–IV səviyyələrdə əsas diqqət
+                    intizam, iradə və davamlılıq
+                    kimi xüsusiyyətlərə yönəlir.
+
+                    IV səviyyədən sonra əsas güclər
+                    açılmağa başlayır.
+
+                    Hazırda bilinən ən yüksək
+                    səviyyə <strong>IX</strong>-dur.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- TEST -->
+
+            <div class="info">
+
+                <h3>
+                    Sınaqlar
+                </h3>
+
+                <p>
+
+                    Sınaqlar yalnız biliyi yoxlamır.
+
+                    Məntiq, qavrayış, düşüncə tərzi,
+                    davranış və davamlılıq kimi
+                    xüsusiyyətlər də qiymətləndirilir.
+
+                    Ritualsız sınağın maksimumu
+                    <strong>600 bal</strong> ola bilər.
+
+                    Sınaqdan əvvəl uyğun ritual
+                    edildikdə nəticə minimum
+                    <strong>900 bal</strong> ola bilər.
+
+                    Bəzi sınaqlar
+                    <strong>19 000+</strong> bala çata bilər.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- ACADEMY LIMIT -->
+
+            <div class="info">
+
+                <h3>
+                    Akademiya limiti
+                </h3>
+
+                <p>
+
+                    IV Levelə qədər maksimum
+                    <strong>3 akademiya</strong>
+                    seçilə bilər.
+
+                    Daha yüksək səviyyələrdə isə
+                    maksimum <strong>2 akademiya</strong>
+                    mümkündür.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- FINAL -->
+
+            <div class="final">
+
+                <h2>
+                    İndi seçim sənindir.
+                </h2>
+
+                <p>
+                    Hansı yolla gedəcəyinə sən qərar verirsən.
+                </p>
+
+                <a
+                    class="choose"
+                    href="academy-select.html"
+                >
+                    AKADEMİYALARI KƏŞF ET →
+                </a>
+
+            </div>
+
+
+        </div>
+
+    </article>
+
+</section>
+
+
+
+<script>
+
+function openLetter() {
+
+    const intro =
+        document.getElementById("intro");
+
+    const letter =
+        document.getElementById("letter");
+
+
+    intro.classList.add("hide");
+
+
+    setTimeout(function() {
+
+        intro.style.display = "none";
+
+        letter.classList.add("show");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }, 900);
+
+}
+
+</script>
+
+
+</body>
+
+</html>
